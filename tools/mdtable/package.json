@@ -1,0 +1,19 @@
+{
+  "name": "mdtable",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": { "mdtable": "dist/cli.js" },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && cp dist/index.js web/mdtable.js",
+    "test": "npm run build && vitest run",
+    "e2e": "npm run build && playwright test",
+    "format": "node dist/cli.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}
