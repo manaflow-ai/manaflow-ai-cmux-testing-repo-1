@@ -183,7 +183,7 @@ class Parser {
     const s = this.line.slice(this.nn);
     const para = container.kind === "paragraph";
     if (this.indent >= 4) {
-      if (!para && !this.blank) {
+      if (!para && this.tip.kind !== "paragraph" && !this.blank) {
         this.advance(4, true);
         this.closeUnmatched();
         this.add("code");
@@ -337,6 +337,8 @@ class Parser {
     const lastLineBlank = this.blank && !(container.kind === "blockquote" || container.kind === "fence" ||
       (container.kind === "item" && container.children.length === 0 && container.startLine === this.lineNo));
     container.lastLineBlank = lastLineBlank;
+    const lastChild = container.children[container.children.length - 1];
+    if (this.blank && lastChild) lastChild.lastLineBlank = true;
     let p = container.parent;
     while (p) { p.lastLineBlank = false; p = p.parent; }
   }
