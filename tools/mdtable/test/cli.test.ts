@@ -12,11 +12,11 @@ describe("cli", () => {
     expect(r.stdout).toBe("hi\n| a   | bb  |\n| --- | --- |\n| 1   | 2   |\n");
   });
   it("--check exits 1 on unformatted input", () => {
-    const r = run("|a|\n|-|\n");
+    const r = run("|a|\n|-|\n", ["--check"]);
     expect(r.status).toBe(1);
   });
   it("--check exits 0 on formatted input", () => {
-    const r = run("| a   |\n| --- |\n");
+    const r = run("| a   |\n| --- |\n", ["--check"]);
     expect(r.status).toBe(0);
   });
 });
