@@ -1,0 +1,2 @@
+{"name":"wordcount","private":true,"type":"module","scripts":{"test":"vitest run src","e2e":"playwright test"},
+"devDependencies":{"vitest":"^2.1.0","typescript":"^5.6.0","@playwright/test":"^1.48.0"}}
